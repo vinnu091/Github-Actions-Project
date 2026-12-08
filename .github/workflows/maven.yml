@@ -32,6 +32,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+
+    - name: Download Maven Dependencies
+      run: mvn dependency:resolve
     - name: Cache Maven Dependencies
       uses: actions/cache@v4
       with:
