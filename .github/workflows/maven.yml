@@ -35,9 +35,9 @@ jobs:
     - name: Trivy installation
       run: |
         sudo apt-get update -y
-        sudo apt-get install -y wget apt-transport-https gnupg lsb-release
-        wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee -a /usr/share/keyrings/trivy.gpg > /dev/null
-        echo deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main | sudo tee -a /etc/apt/sources.list.d/trivy.list
+        sudo apt-get install -y wget apt-transport-https gnupg
+        wget -qO - https://trivy.dev | gpg --dearmor --yes | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+        echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://trivy.dev generic main" | sudo tee /etc/apt/sources.list.d/trivy.list
         sudo apt-get update -y
         sudo apt-get install -y trivy
 
