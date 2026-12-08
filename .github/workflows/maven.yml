@@ -35,15 +35,20 @@ jobs:
     - name: Trivy installation
       run: |
         sudo apt-get update -y
-        sudo apt-get install -y wget apt-transport-https gnupg
-        wget -qO - https://trivy.dev | gpg --dearmor --yes | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
-        echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://trivy.dev generic main" | sudo tee /etc/apt/sources.list.d/trivy.list
+        sudo apt-get install -y wget gnupg
+
+        wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+
+        echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee /etc/apt/sources.list.d/trivy.list
+
         sudo apt-get update -y
         sudo apt-get install -y trivy
 
+        trivy --version
+
       
     - name: Trivy FS Scan
-      run: trivy fs --format-table -o fs-report.json .
+      run: trivy fs --format table -o fs-report.json .
 
     - name: GitLeaks Installation
       run: sudo apt update && sudo apt install gitleaks
